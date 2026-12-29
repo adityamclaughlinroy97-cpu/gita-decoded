@@ -1,0 +1,11 @@
+name = "ancient-scene-0c1e"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "GITA_KB"
+index_name = "gita-kb"
+remote = true

@@ -1,0 +1,7 @@
+vectors.ndjson
+index.html.bak
+.env
+.dev.vars
+__pycache__/
+.DS_Store
+.wrangler/

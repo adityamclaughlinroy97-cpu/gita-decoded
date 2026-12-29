@@ -833,6 +833,154 @@
       font-weight: 400;
       grid-column: 1 / -1;
     }
+  
+    /* Scroll Prompt Box — Ask the Gita Archive */
+    .scroll-ask-section {
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+    .scroll-shell {
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-card) 55%, #F0E7D5 100%);
+      border-left: 2px solid rgba(200, 182, 226, 0.72);
+      border-right: 2px solid rgba(200, 182, 226, 0.72);
+      padding: 28px 30px 26px;
+      box-shadow: var(--shadow-soft), inset 0 10px 18px rgba(59, 40, 92, 0.04), inset 0 -10px 18px rgba(59, 40, 92, 0.05);
+      margin: 18px 14px 0;
+    }
+    .scroll-shell::before,
+    .scroll-shell::after {
+      content: "";
+      position: absolute;
+      left: -18px;
+      right: -18px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #E9E0F5 0%, var(--accent-lavender) 55%, #9D88C4 100%);
+      border: 1px solid rgba(59, 40, 92, 0.18);
+      box-shadow: 0 5px 12px rgba(16, 29, 66, 0.14);
+    }
+    .scroll-shell::before { top: -10px; }
+    .scroll-shell::after { bottom: -10px; }
+
+    .scroll-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .scroll-whisper {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      min-height: 1.4em;
+      transition: opacity 0.25s ease;
+    }
+    .scroll-whisper.fading { opacity: 0.15; }
+
+    .scroll-input {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 248, 0.88);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      padding: 13px 16px;
+      resize: none;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .scroll-input:focus {
+      border-color: var(--text-secondary);
+      box-shadow: 0 0 0 3px var(--accent-lavender-soft);
+    }
+    .scroll-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .scroll-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    .scroll-answer {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(59, 40, 92, 0.25);
+    }
+    .scroll-answer.open {
+      display: block;
+      animation: unfurlScroll 0.35s ease;
+    }
+    @keyframes unfurlScroll {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .scroll-friendly-msg {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      background: var(--bg-cream);
+      border-left: 3px solid var(--accent-lavender);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .scroll-result-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .scroll-result-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .scroll-result-takeaway {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .scroll-glossary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .scroll-glossary-row[hidden] { display: none; }
+    .scroll-glossary-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-lavender-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .scroll-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .scroll-shell { padding: 24px 18px 22px; margin: 16px 8px 0; }
+      .scroll-shell::before, .scroll-shell::after { left: -10px; right: -10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -899,6 +1047,47 @@
       <div class="things-grid" id="thingsGrid"></div>
 
       <!-- Draw a Card Conversion Flow (linked to Google Workbook) -->
+      <!-- Scroll Prompt Box: Ask the Gita Archive -->
+      <section class="scroll-ask-section" aria-labelledby="scrollAskHeading">
+        <h2 class="section-heading" id="scrollAskHeading">Ask the Archive</h2>
+        <div class="scroll-shell">
+          <div class="scroll-header">
+            <span class="eyebrow" style="margin-bottom:0;">Gita Knowledge Base</span>
+            <span class="scroll-whisper" id="scrollWhisper"></span>
+          </div>
+
+          <form id="scrollAskForm">
+            <textarea
+              id="scrollQuestion"
+              class="scroll-input"
+              rows="2"
+              maxlength="400"
+              placeholder="What's sitting on your mind today?"
+              aria-label="Ask a question across the Gita Decoded articles"
+            ></textarea>
+            <div class="scroll-controls">
+              <span class="scroll-hint">Grounded in all 165 reflections</span>
+              <button type="submit" class="btn btn-sm" id="scrollAskBtn">Unroll a reflection</button>
+            </div>
+          </form>
+
+          <div class="scroll-answer" id="scrollAnswer" aria-live="polite">
+            <p class="scroll-friendly-msg" id="scrollFriendlyMsg"></p>
+            <div class="scroll-result-meta">
+              <span class="day-pill" id="scrollResultDay" style="margin:0;"></span>
+              <span class="glossary-meta" id="scrollResultVerse"></span>
+            </div>
+            <h3 class="scroll-result-title" id="scrollResultTitle"></h3>
+            <p class="scroll-result-takeaway" id="scrollResultTakeaway"></p>
+            <div class="scroll-glossary-row" id="scrollGlossaryRow" hidden></div>
+            <div class="scroll-actions">
+              <button type="button" class="btn btn-sm" id="scrollJumpDayBtn">Open this day above</button>
+              <a class="btn btn-ghost btn-sm" id="scrollMediumLink" target="_blank" rel="noopener noreferrer">Read on Medium ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="draw-section" aria-labelledby="drawHeading">
         <span class="eyebrow">Intuitive Guidance</span>
         <h2 class="section-heading" id="drawHeading" style="margin-bottom:10px;">Draw a Card</h2>
@@ -1421,6 +1610,172 @@
     renderToday();
     renderArticles();
     renderGlossary();
+  </script>
+  <script>
+    (() => {
+      const GITA_API_URL = "https://ancient-scene-0c1e.aditya-mclaughlin-roy-97.workers.dev";
+
+      const IDLE_PROMPTS = [
+        "Ask about work, patience, doubt, or letting go…",
+        "What pattern keeps showing up for you lately?",
+        "Feeling stuck on a decision? Write it out plainly.",
+        "Curious what the Gita says about burnout or anger?"
+      ];
+      const THINKING_NOTES = [
+        "Unrolling the scroll…",
+        "Listening closely to your question…",
+        "Checking the reflections and verses…",
+        "Pulling the closest chapter for you…"
+      ];
+      const SOFT_WHISPERS = [
+        "Take a slow breath—write it however it feels.",
+        "Plain questions work best here.",
+        "No need to sound philosophical.",
+        "Ask about a real moment from your week."
+      ];
+
+      const form = document.getElementById("scrollAskForm");
+      const input = document.getElementById("scrollQuestion");
+      const btn = document.getElementById("scrollAskBtn");
+      const whisper = document.getElementById("scrollWhisper");
+      const answer = document.getElementById("scrollAnswer");
+      const friendlyMsg = document.getElementById("scrollFriendlyMsg");
+      const resultDay = document.getElementById("scrollResultDay");
+      const resultVerse = document.getElementById("scrollResultVerse");
+      const resultTitle = document.getElementById("scrollResultTitle");
+      const resultTakeaway = document.getElementById("scrollResultTakeaway");
+      const glossaryRow = document.getElementById("scrollGlossaryRow");
+      const jumpBtn = document.getElementById("scrollJumpDayBtn");
+      const mediumLink = document.getElementById("scrollMediumLink");
+
+      if (!form || !input || !btn) return;
+
+      let activeDay = null;
+      let idleIdx = 0;
+      let whisperIdx = 0;
+      let thinkingTimer = null;
+
+      function setWhisper(text) {
+        whisper.classList.add("fading");
+        setTimeout(() => {
+          whisper.textContent = text;
+          whisper.classList.remove("fading");
+        }, 180);
+      }
+
+      setWhisper(SOFT_WHISPERS[0]);
+
+      setInterval(() => {
+        if (document.activeElement !== input && !input.value.trim()) {
+          idleIdx = (idleIdx + 1) % IDLE_PROMPTS.length;
+          input.placeholder = IDLE_PROMPTS[idleIdx];
+        }
+        if (!thinkingTimer) {
+          whisperIdx = (whisperIdx + 1) % SOFT_WHISPERS.length;
+          setWhisper(SOFT_WHISPERS[whisperIdx]);
+        }
+      }, 4800);
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          if (form.requestSubmit) form.requestSubmit();
+          else btn.click();
+        }
+      });
+
+      jumpBtn.addEventListener("click", () => {
+        if (!activeDay) return;
+        const select = document.getElementById("todayDaySelect");
+        if (select) {
+          select.value = String(activeDay);
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const question = input.value.trim();
+        if (!question) {
+          input.focus();
+          return;
+        }
+
+        let step = 0;
+        btn.disabled = true;
+        btn.textContent = "Searching…";
+        setWhisper(THINKING_NOTES[0]);
+        thinkingTimer = setInterval(() => {
+          step = (step + 1) % THINKING_NOTES.length;
+          setWhisper(THINKING_NOTES[step]);
+        }, 1500);
+
+        try {
+          const resp = await fetch(GITA_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.article) {
+            throw new Error(data.error || "Could not reach the archive.");
+          }
+
+          const art = data.article;
+          activeDay = art.day;
+
+          friendlyMsg.textContent =
+            data.friendlyMessage || "Here is a reflection from the archive that sits close to what you asked.";
+          resultDay.textContent = `Day ${art.day}`;
+          resultVerse.textContent = art.verseRef || "";
+          resultTitle.textContent = art.title || `Daily Reflection — Day ${art.day}`;
+          resultTakeaway.textContent = data.groundedTakeaway || art.takeaway || art.snippet || "";
+
+          const safeUrl = /^https?:\/\//i.test(art.url || "") ? art.url : "";
+          mediumLink.href = safeUrl || "#";
+          mediumLink.style.display = safeUrl ? "inline-flex" : "none";
+          jumpBtn.style.display = activeDay ? "inline-flex" : "none";
+
+          glossaryRow.innerHTML = "";
+          const hints = Array.isArray(data.glossaryHints) ? data.glossaryHints : [];
+          if (hints.length) {
+            hints.forEach((h) => {
+              const chip = document.createElement("span");
+              chip.className = "scroll-glossary-chip";
+              chip.textContent = h.term || h.text;
+              chip.title = h.text || "";
+              glossaryRow.appendChild(chip);
+            });
+            glossaryRow.hidden = false;
+          } else {
+            glossaryRow.hidden = true;
+          }
+
+          answer.classList.remove("open");
+          void answer.offsetWidth;
+          answer.classList.add("open");
+        } catch (err) {
+          activeDay = null;
+          friendlyMsg.textContent =
+            "The scroll jammed for a moment. Please try again in a few seconds.";
+          resultDay.textContent = "";
+          resultVerse.textContent = "";
+          resultTitle.textContent = "";
+          resultTakeaway.textContent = err?.message || "";
+          glossaryRow.hidden = true;
+          jumpBtn.style.display = "none";
+          mediumLink.style.display = "none";
+          answer.classList.add("open");
+        } finally {
+          clearInterval(thinkingTimer);
+          thinkingTimer = null;
+          btn.disabled = false;
+          btn.textContent = "Unroll a reflection";
+          setWhisper(SOFT_WHISPERS[(whisperIdx + 1) % SOFT_WHISPERS.length]);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
